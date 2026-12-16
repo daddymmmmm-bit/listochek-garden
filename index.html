@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf2e8">
+  <title>Листочек — твой виртуальный сад</title>
+  <style>
+    :root {
+      --bg:#f5f8f2; --paper:#ffffff; --green:#66866b; --deep:#385b40;
+      --sage:#dce9d9; --mint:#eaf3e7; --pale:#f0f5ed; --line:#e1e9de;
+      --text:#34483a; --muted:#7b8b7d; --pink:#f5e9e7; --yellow:#f6f0dc;
+      --shadow:0 10px 30px rgba(62,91,66,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1080px;margin:auto;padding:22px 18px 48px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .logo{width:46px;height:46px;border-radius:16px;background:var(--sage);display:grid;place-items:center;font-size:25px}
+    h1{font-size:23px;margin:0;color:var(--deep);letter-spacing:-.5px}
+    .tagline{font-size:12px;color:var(--muted);margin-top:3px}
+    .top-note{font-size:12px;color:var(--green);background:var(--mint);padding:9px 13px;border-radius:20px}
+    nav{display:flex;gap:8px;overflow:auto;padding:5px;margin:0 0 22px;background:#edf3e9;border-radius:16px}
+    nav button{border:0;background:transparent;color:var(--muted);padding:11px 15px;border-radius:12px;white-space:nowrap;font-size:13px;font-weight:650}
+    nav button.active{background:white;color:var(--deep);box-shadow:0 3px 12px #385b4012}
+    .hero{background:linear-gradient(115deg,#e4eee0,#f1f5e9);border-radius:24px;padding:27px;display:grid;grid-template-columns:1.5fr .8fr;gap:20px;align-items:center;margin-bottom:20px}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);font-weight:750}
+    .hero h2{font-size:clamp(25px,4vw,37px);line-height:1.12;margin:9px 0 11px;color:var(--deep);max-width:550px}
+    .hero p{color:#687b69;line-height:1.6;font-size:14px;max-width:510px;margin:0 0 18px}
+    .hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 8px #385b4015)}
+    .btn{border:0;border-radius:12px;padding:12px 17px;background:var(--green);color:white;font-weight:700;font-size:13px;transition:.2s}
+    .btn:hover{background:var(--deep);transform:translateY(-1px)}
+    .btn.secondary{background:var(--mint);color:var(--deep)}
+    .btn.ghost{background:white;color:var(--green);border:1px solid var(--line)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}
+    .section-head h2{margin:0;color:var(--deep);font-size:20px}
+    .section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+    .plant-card{overflow:hidden;padding:0}
+    .plant-visual{height:135px;background:linear-gradient(135deg,#eaf2e7,#f5f7ef);display:grid;place-items:center;font-size:68px}
+    .plant-body{padding:15px}
+    .plant-body h3{margin:0 0 5px;color:var(--deep);font-size:16px}
+    .latin{font-size:11px;color:var(--muted);font-style:italic}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}
+    .chip{font-size:10px;padding:5px 8px;background:var(--pale);color:var(--green);border-radius:20px}
+    .plant-body p,.card p{font-size:12px;line-height:1.55;color:#718073}
+    .plant-body .btn{width:100%;margin-top:5px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+    .stat{background:white;border:1px solid var(--line);border-radius:16px;padding:15px}
+    .stat strong{font-size:24px;color:var(--deep);display:block}
+    .stat span{font-size:11px;color:var(--muted)}
+    .empty{text-align:center;padding:35px 20px;background:white;border:1px dashed #cbd9c8;border-radius:18px}
+    .empty .emoji{font-size:42px}
+    .empty h3{color:var(--deep);margin:10px 0 5px}
+    .empty p{color:var(--muted);font-size:13px;line-height:1.5}
+    .form-card{max-width:760px;margin:auto;background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+    .progress{height:7px;background:#edf2e9;border-radius:10px;overflow:hidden;margin:12px 0 22px}
+    .progress div{height:100%;background:#83a887;width:0;transition:.25s}
+    .q-count{font-size:11px;color:var(--green);font-weight:700}
+    .question{font-size:22px;color:var(--deep);margin:8px 0 6px}
+    .hint{font-size:12px;color:var(--muted);margin:0 0 17px}
+    .options{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+    .option{border:1px solid var(--line);background:#fbfcf9;color:var(--text);padding:13px;border-radius:13px;text-align:left;font-size:13px;line-height:1.4}
+    .option:hover,.option.selected{border-color:#85a98a;background:#edf5ea}
+    .option small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .form-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+    .result-intro{background:var(--mint);border-radius:16px;padding:16px;margin-bottom:15px}
+    .result-intro h3{margin:0 0 6px;color:var(--deep)}
+    .result-intro p{margin:0;font-size:12px;color:#667b68;line-height:1.5}
+    .result-list{display:grid;gap:12px}
+    .result-item{display:grid;grid-template-columns:100px 1fr;gap:14px;background:white;border:1px solid var(--line);border-radius:16px;padding:13px}
+    .result-icon{background:var(--pale);border-radius:13px;display:grid;place-items:center;font-size:48px;min-height:100px}
+    .result-item h3{margin:3px 0;color:var(--deep);font-size:16px}
+    .result-item p{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0}
+    .result-item .btn{padding:9px 12px;font-size:11px;margin-top:5px}
+    .detail-hero{background:linear-gradient(135deg,#e4eee0,#f7eee8);border-radius:22px;padding:24px;text-align:center;margin-bottom:16px}
+    .detail-plant-icon{font-size:82px;line-height:1.2;margin-bottom:8px}
+    .detail-hero h2{color:var(--deep);margin:8px 0 4px;font-size:25px}
+    .detail-hero .latin{font-size:12px}
+    .detail-description{max-width:620px;margin:12px auto 0;color:#687b69;font-size:13px;line-height:1.6}
+    .detail-section{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+    .detail-section h3{margin:0 0 10px;color:var(--deep);font-size:15px}
+    .detail-section p{margin:0;color:#687b69;font-size:13px;line-height:1.65}
+    .detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+    .care-list{display:grid;gap:10px}
+    .care-row{display:flex;gap:12px;align-items:flex-start;background:white;border:1px solid var(--line);border-radius:14px;padding:13px}
+    .care-row .ico{font-size:24px}
+    .care-row strong{font-size:13px;color:var(--deep)}
+    .care-row p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+    .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;outline:none;margin:0 0 14px}
+    .search:focus,input:focus,select:focus{border-color:#8cac8e;outline:2px solid #dce9d9}
+    .small-btn{border:1px solid var(--line);background:white;color:var(--green);border-radius:9px;padding:7px 10px;font-size:11px}
+    .danger{color:#9a5d59}
+    .foot{font-size:11px;color:#94a095;text-align:center;margin:30px 0 0;line-height:1.5}
+    .hidden{display:none!important}
+    .notice{font-size:11px;line-height:1.5;color:#788879;background:#f7f8f4;border-radius:12px;padding:12px;margin-top:14px}
+    @media(max-width:720px){.hero{grid-template-columns:1fr;padding:22px}.hero-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top-note{display:none}}
+    @media(max-width:480px){.app{padding:15px 12px 35px}.grid{grid-template-columns:1fr 1fr;gap:9px}.plant-visual{height:105px;font-size:55px}.plant-body{padding:11px}.plant-body h3{font-size:14px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:20px}.options{grid-template-columns:1fr}.question{font-size:19px}.result-item{grid-template-columns:76px 1fr}.result-icon{font-size:38px;min-height:85px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">🌱</div><div><h1>Листочек</h1><div class="tagline">Твой маленький виртуальный сад</div></div></div>
+    <div class="top-note">Расти в своём темпе 🌿</div>
+  </header>
+
+  <nav id="nav">
+    <button class="active" data-page="home">Главная</button>
+    <button data-page="finder">Подобрать растение</button>
+    <button data-page="garden">Мой сад</button>
+    <button data-page="library">Каталог</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Добро пожаловать в Листочек</div>
+          <h2>Найди растение, которому будет хорошо у тебя дома</h2>
+          <p>Ответь на несколько вопросов о своём доме и привычках — и мы подберём растения, за которыми тебе будет комфортно ухаживать.</p>
+          <button class="btn" onclick="showPage('finder')">Подобрать моё растение →</button>
+        </div>
+        <div class="hero-art">🪴</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="statPlants">0</strong><span>растений в моём саду</span></div>
+        <div class="stat"><strong id="statKinds">0</strong><span>разных видов</span></div>
+        <div class="stat"><strong>🌿</strong><span>новый зелёный друг</span></div>
+      </div>
+      <div class="section-head"><div><h2>Начни с малого</h2><p>Три простых шага к своему зелёному уголку</p></div></div>
+      <div class="grid">
+        <div class="card"><div style="font-size:28px">☀️</div><h3>Расскажи о доме</h3><p>Укажи освещение, наличие питомцев и сколько времени готова уделять уходу.</p></div>
+        <div class="card"><div style="font-size:28px">🌿</div><h3>Получи подборку</h3><p>Посмотри подходящие варианты и узнай, почему они могут тебе подойти.</p></div>
+        <div class="card"><div style="font-size:28px">🪴</div><h3>Собери свой сад</h3><p>Добавляй растения, которые уже купила, и храни их в одной коллекции.</p></div>
+      </div>
+    </section>
+
+    <section id="finder" class="page hidden">
+      <div class="section-head"><div><h2>Подбор растения</h2><p>Ответь на вопросы — это займёт около минуты</p></div></div>
+      <div class="form-card" id="quizCard">
+        <div class="q-count" id="qCount">ВОПРОС 1 ИЗ 7</div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <h2 class="question" id="questionText"></h2>
+        <p class="hint" id="questionHint"></p>
+        <div class="options" id="options"></div>
+        <div class="form-actions"><button class="btn ghost" id="backBtn" onclick="prevQuestion()">← Назад</button><button class="btn" id="nextBtn" onclick="nextQuestion()">Далее →</button></div>
+      </div>
+      <div id="results" class="hidden"></div>
+    </section>
+
+    <section id="garden" class="page hidden">
+      <div class="section-head"><div><h2>Мой сад 🌿</h2><p>Все твои зелёные друзья в одном месте</p></div><button class="btn secondary" onclick="showPage('library')">+ Добавить</button></div>
+      <div id="gardenContent"></div>
+    </section>
+
+    <section id="library" class="page hidden">
+      <div class="section-head"><div><h2>Каталог растений</h2><p>Знакомься с растениями и добавляй понравившиеся</p></div></div>
+      <input class="search" id="plantSearch" placeholder="🔎 Найти растение..." oninput="renderLibrary()">
+      <div class="grid" id="libraryGrid"></div>
+      <div class="notice">Информация в каталоге носит ознакомительный характер. Перед покупкой проверяй точный вид растения и его безопасность для домашних животных у ветеринарных или ботанических источников.</div>
+    </section>
+
+    <section id="plantDetail" class="page hidden">
+      <div id="plantDetailContent"></div>
+    </section>
+  </main>
+  <div class="foot">Сделано с заботой о растениях 🌱<br>Данные твоего сада сохраняются в этом браузере на этом устройстве.</div>
+</div>
+
+<script>
+const plants = [
+ {id:"spider",name:"Хлорофитум",latin:"Chlorophytum comosum",emoji:"🌿",light:["bright","medium","low"],water:"умеренный",difficulty:"Лёгкий",size:"Среднее",pet:true,style:["green","hanging"],desc:"Неприхотливое растение с длинными изогнутыми листьями. Хорошо подходит для начинающих.",care:"Поставь в место с рассеянным светом. Поливай после подсыхания верхнего слоя почвы.",lightText:"Рассеянный свет или полутень.",waterText:"Поливай, когда верхние 2–3 см грунта подсохнут.",extra:"Не любит постоянно мокрую почву."},
+ {id:"calathea",name:"Калатея",latin:"Goeppertia (Calathea)",emoji:"🍃",light:["medium","low"],water:"частый",difficulty:"Средний",size:"Среднее",pet:true,style:["pattern","green"],desc:"Декоративные листья с красивыми узорами. Любит стабильные условия и повышенную влажность.",care:"Береги от прямого солнца и пересыхания. Используй мягкую воду, если кончики листьев сохнут.",lightText:"Яркий рассеянный свет или полутень.",waterText:"Поддерживай лёгкую равномерную влажность, не заливай.",extra:"Чувствительна к сухому воздуху и жёсткой воде."},
+ {id:"areca",name:"Хамедорея",latin:"Chamaedorea elegans",emoji:"🌴",light:["medium","low"],water:"умеренный",difficulty:"Лёгкий",size:"Большое",pet:true,style:["tropical","green"],desc:"Компактная пальма, которая добавит комнате тропическое настроение.",care:"Выбери место без палящего солнца. Не оставляй воду в поддоне.",lightText:"Рассеянный свет, переносит полутень.",waterText:"Поливай после лёгкого подсыхания верхнего слоя.",extra:"Не ставь рядом с батареей."},
+ {id:"peperomia",name:"Пеперомия",latin:"Peperomia obtusifolia",emoji:"🪴",light:["bright","medium"],water:"редкий",difficulty:"Лёгкий",size:"Маленькое",pet:true,style:["minimal","green"],desc:"Компактное растение с плотными листьями. Не требует частого полива.",care:"Дай грунту просохнуть между поливами. Подойдёт для небольшого пространства.",lightText:"Яркий рассеянный свет.",waterText:"Поливай, когда грунт хорошо подсохнет сверху.",extra:"Избыток воды опаснее кратковременной сухости."},
+ {id:"pilea",name:"Пилея",latin:"Pilea peperomioides",emoji:"🌱",light:["bright","medium"],water:"умеренный",difficulty:"Лёгкий",size:"Среднее",pet:true,style:["minimal","green"],desc:"Узнаваемые круглые листья на тонких стеблях. Выглядит легко и современно.",care:"Поворачивай горшок время от времени, чтобы растение росло равномерно.",lightText:"Яркий рассеянный свет.",waterText:"Поливай после подсыхания верхнего слоя почвы.",extra:"Не любит застоя воды."},
+ {id:"orchid",name:"Орхидея фаленопсис",latin:"Phalaenopsis",emoji:"🌸",light:["bright","medium"],water:"умеренный",difficulty:"Средний",size:"Среднее",pet:true,style:["flower","elegant"],desc:"Элегантное цветущее растение. Отличный вариант, если хочется цветов дома.",care:"Используй специальный субстрат для орхидей и прозрачный горшок с дренажом.",lightText:"Яркий рассеянный свет, без жаркого полуденного солнца.",waterText:"Поливай после просыхания субстрата; корни обычно становятся серебристыми.",extra:"Не сажай в обычную плотную землю для комнатных растений."},
+ {id:"succulent",name:"Эхеверия",latin:"Echeveria",emoji:"🌵",light:["bright"],water:"редкий",difficulty:"Лёгкий",size:"Маленькое",pet:true,style:["minimal","desert"],desc:"Небольшой суккулент в форме розетки. Любит яркий свет и редкий полив.",care:"Выбери самое светлое место и горшок с дренажным отверстием.",lightText:"Очень светлое место, приучай к солнцу постепенно.",waterText:"Поливай редко, только после полного просыхания грунта.",extra:"При недостатке света вытягивается."},
+ {id:"africanViolet",name:"Сенполия",latin:"Saintpaulia ionantha",emoji:"💜",light:["bright","medium"],water:"умеренный",difficulty:"Средний",size:"Маленькое",pet:true,style:["flower","color"],desc:"Небольшое растение с нежными цветами. Хорошо смотрится на подоконнике.",care:"Поливай аккуратно, стараясь не мочить листья и центр розетки.",lightText:"Яркий рассеянный свет.",waterText:"Поддерживай умеренную влажность, не допускай заболачивания.",extra:"Не любит холодный сквозняк."},
+ {id:"monstera",name:"Монстера",latin:"Monstera deliciosa",emoji:"🌳",light:["bright","medium"],water:"умеренный",difficulty:"Средний",size:"Большое",pet:false,style:["tropical","statement"],desc:"Крупные выразительные листья и тропический характер. Нуждается в пространстве.",care:"Обеспечь опору по мере роста и достаточно места для крупных листьев.",lightText:"Яркий рассеянный свет.",waterText:"Поливай после подсыхания верхней части грунта.",extra:"Содержит вещества, раздражающие слизистые при жевании; не подходит для доступа питомцев."},
+ {id:"pothos",name:"Эпипремнум золотистый",latin:"Epipremnum aureum",emoji:"🌿",light:["bright","medium","low"],water:"умеренный",difficulty:"Лёгкий",size:"Среднее",pet:false,style:["hanging","green"],desc:"Быстрорастущая лиана, которую можно выращивать на полке или в подвесном кашпо.",care:"Дай верхнему слою грунта просохнуть и подрезай побеги, если они становятся длинными.",lightText:"Рассеянный свет, переносит полутень.",waterText:"Поливай после подсыхания верхнего слоя.",extra:"Токсичен для кошек и собак при поедании."},
+ {id:"zz",name:"Замиокулькас",latin:"Zamioculcas zamiifolia",emoji:"🌱",light:["bright","medium","low"],water:"редкий",difficulty:"Лёгкий",size:"Среднее",pet:false,style:["minimal","green"],desc:"Глянцевые плотные листья и неторопливый рост. Подходит тем, кто не хочет часто поливать.",care:"Не заливай: корневища запасают влагу. Между поливами грунт должен хорошо просыхать.",lightText:"От яркого рассеянного света до полутени.",waterText:"Поливай редко, после просыхания большей части грунта.",extra:"Токсичен при жевании для домашних животных."},
+ {id:"lily",name:"Спатифиллум",latin:"Spathiphyllum",emoji:"🤍",light:["medium","low"],water:"частый",difficulty:"Средний",size:"Среднее",pet:false,style:["flower","green"],desc:"Зелёные листья и белые покрывала соцветий. Любит равномерную влажность.",care:"Не допускай полного пересыхания, но обязательно обеспечь хороший дренаж.",lightText:"Рассеянный свет или полутень.",waterText:"Проверяй грунт регулярно и поливай после лёгкого подсыхания.",extra:"Не является безопасным для кошек и собак при поедании."}
+];
+
+const questions = [
+ {title:"Как много времени ты готова уделять растениям?",hint:"Выбирай честно — растения должны вписаться в твою жизнь.",key:"time",options:[["rare","Минимум времени","Хочу максимально неприхотливое растение"],["weekly","Пару раз в неделю","Могу регулярно проверять состояние"],["often","Мне нравится ухаживать","Готова уделять растениям внимание часто"]]},
+ {title:"Какое освещение в комнате?",hint:"Оцени естественный свет в течение дня.",key:"light",options:[["bright","Много света","Светлая комната, рядом большое окно"],["medium","Умеренно","Свет есть, но прямого солнца немного"],["low","Скорее темно","Окна небольшие или комната затенённая"]]},
+ {title:"Есть ли дома питомцы?",hint:"Это важно для безопасности: некоторые растения опасны при поедании.",key:"pets",options:[["none","Нет питомцев","Дома нет кошек и собак"],["cat","Есть кошка","Кошка может добраться до растений"],["dog","Есть собака","Собака может интересоваться растениями"],["both","Кошка и собака","Нужно учитывать обоих питомцев"]]},
+ {title:"Какого размера растение тебе хочется?",hint:"Подумай, сколько места есть дома.",key:"size",options:[["small","Небольшое","Для стола, полки или подоконника"],["medium","Среднее","Заметное, но не занимает много места"],["large","Крупное","Хочу зелёный акцент в комнате"],["any","Неважно","Главное, чтобы подходило по уходу"]]},
+ {title:"Какой стиль тебе ближе?",hint:"Выбирай то, что хочется видеть в интерьере.",key:"style",options:[["tropical","Тропический","Большие выразительные листья"],["flower","Цветущий","Хочется красивых цветов"],["minimal","Минималистичный","Лаконичная форма и спокойная зелень"],["green","Просто много зелени","Листья, лианы и разные оттенки"]]},
+ {title:"Какой у тебя опыт?",hint:"Любой ответ подойдёт — начнём с комфортного уровня.",key:"experience",options:[["beginner","Я новичок","Пока не очень понимаю, как ухаживать"],["some","Есть небольшой опыт","Были растения, кое-что знаю"],["pro","Уже разбираюсь","Могу справиться и со сложными видами"]]},
+ {title:"Как часто ты бываешь дома?",hint:"Это поможет подобрать растение под твой ритм жизни.",key:"home",options:[["often","Почти всегда","Обычно я дома каждый день"],["sometimes","Часто ухожу","Бывают длинные дни вне дома"],["away","Часто в поездках","Могу надолго уезжать"]]}
+];
+let answers={}, qIndex=0, lastResults=[];
+let garden=JSON.parse(localStorage.getItem("listochekGarden")||"[]");
+function saveGarden(){localStorage.setItem("listochekGarden",JSON.stringify(garden));updateStats();}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="garden")renderGarden(); if(id==="library")renderLibrary();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function updateStats(){
+ document.getElementById("statPlants").textContent=garden.length;
+ document.getElementById("statKinds").textContent=new Set(garden.map(x=>x.id)).size;
+}
+function renderQuestion(){
+ const q=questions[qIndex];
+ document.getElementById("qCount").textContent=`ВОПРОС ${qIndex+1} ИЗ ${questions.length}`;
+ document.getElementById("progressBar").style.width=((qIndex+1)/questions.length*100)+"%";
+ document.getElementById("questionText").textContent=q.title;
+ document.getElementById("questionHint").textContent=q.hint;
+ document.getElementById("options").innerHTML=q.options.map(([value,label,sub])=>`
+ <button class="option ${answers[q.key]===value?"selected":""}" onclick="chooseAnswer('${q.key}','${value}')">${label}<small>${sub}</small></button>`).join("");
+ document.getElementById("backBtn").style.visibility=qIndex===0?"hidden":"visible";
+ document.getElementById("nextBtn").textContent=qIndex===questions.length-1?"Показать растения 🌿":"Далее →";
+ document.getElementById("nextBtn").disabled=!answers[q.key];
+ document.getElementById("nextBtn").style.opacity=answers[q.key]?1:.5;
+}
+function chooseAnswer(key,value){answers[key]=value;renderQuestion();}
+function nextQuestion(){
+ if(!answers[questions[qIndex].key])return;
+ if(qIndex<questions.length-1){qIndex++;renderQuestion();}
+ else showResults();
+}
+function prevQuestion(){if(qIndex>0){qIndex--;renderQuestion();}}
+function startQuiz(){answers={};qIndex=0;document.getElementById("quizCard").classList.remove("hidden");document.getElementById("results").classList.add("hidden");renderQuestion();showPage("finder");}
+function scorePlant(p){
+ if((answers.pets==="cat"||answers.pets==="dog"||answers.pets==="both")&&!p.pet)return -999;
+ let s=0;
+ const lightMap={bright:"bright",medium:"medium",low:"low"};
+ if(p.light.includes(lightMap[answers.light]))s+=4;
+ if(answers.time==="rare"&&p.difficulty==="Лёгкий")s+=3;
+ if(answers.time==="often"&&p.difficulty==="Средний")s+=1;
+ if(answers.experience==="beginner"&&p.difficulty==="Лёгкий")s+=3;
+ if(answers.experience==="pro"&&p.difficulty==="Средний")s+=1;
+ const sizeMap={small:"Маленькое",medium:"Среднее",large:"Большое"};
+ if(answers.size==="any"||p.size===sizeMap[answers.size])s+=3;
+ if(answers.style==="green"&&p.style.includes("green"))s+=2;
+ if(answers.style==="tropical"&&p.style.includes("tropical"))s+=4;
+ if(answers.style==="flower"&&p.style.includes("flower"))s+=4;
+ if(answers.style==="minimal"&&p.style.includes("minimal"))s+=4;
+ if(answers.home==="away"&&p.water==="редкий")s+=2;
+ if(answers.home==="away"&&p.water==="частый")s-=2;
+ if(answers.time==="rare"&&p.water==="частый")s-=2;
+ return s;
+}
+function showResults(){
+ lastResults=plants.map(p=>({...p,score:scorePlant(p)})).filter(p=>p.score>-100).sort((a,b)=>b.score-a.score).slice(0,4);
+ document.getElementById("quizCard").classList.add("hidden");
+ const safe=answers.pets!=="none";
+ const intro=safe?"Мы исключили из подборки растения, которые в нашем каталоге отмечены как потенциально опасные для кошек или собак. Всё равно проверяй точный вид и не позволяй питомцам грызть растения.":"Мы учли освещение, желаемый размер, стиль и то, сколько времени ты готова уделять уходу.";
+ document.getElementById("results").classList.remove("hidden");
+ document.getElementById("results").innerHTML=`
+ <div class="result-intro"><h3>Твоя зелёная подборка готова! 🌿</h3><p>${intro}</p></div>
+ <div class="result-list">${lastResults.map(p=>resultCard(p)).join("")}</div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" onclick="startQuiz()">Пройти тест заново</button><button class="btn secondary" onclick="showPage('garden')">Открыть мой сад</button></div>
+ <div class="notice">Подбор — ориентировочный, на основе твоих ответов и общей информации о растениях. Условия в квартире могут менять потребности растения. При наличии питомцев перепроверь безопасность точного вида у ветеринара или в надёжной базе токсичности растений.</div>`;
+}
+function resultCard(p){
+ const already=garden.some(x=>x.id===p.id);
+ return `<div class="result-item"><div class="result-icon">${p.emoji}</div><div><h3>${p.name}</h3><div class="latin">${p.latin}</div><p>${p.desc}</p><div class="chips"><span class="chip">Уход: ${p.difficulty.toLowerCase()}</span><span class="chip">Полив: ${p.water}</span><span class="chip">${p.size}</span></div><button class="btn ${already?"secondary":""}" onclick="addPlant('${p.id}')">${already?"Уже в моём саду ✓":"+ Добавить в мой сад"}</button><button class="small-btn" style="margin-top:7px" onclick="showPlantCare('${p.id}')">Подробнее и уход</button></div></div>`;
+}
+function addPlant(id){
+ if(garden.some(x=>x.id===id)){alert("Это растение уже есть в твоём саду 🌿");return;}
+ garden.push({id,date:new Date().toISOString().slice(0,10),location:""});
+ saveGarden();renderGarden();alert("Растение добавлено в твой сад! 🌱");
+}
+function removePlant(id){if(!confirm("Убрать это растение из сада?"))return;garden=garden.filter(x=>x.id!==id);saveGarden();renderGarden();}
+function renderGarden(){
+ const el=document.getElementById("gardenContent");
+ if(!garden.length){el.innerHTML=`<div class="empty"><div class="emoji">🪴</div><h3>Твой сад пока пуст</h3><p>Пройди тест или загляни в каталог, чтобы найти первого зелёного друга.</p><button class="btn" onclick="showPage('finder')">Найти растение</button></div>`;return;}
+ el.innerHTML=`<div class="grid">${garden.map(item=>{const p=plants.find(x=>x.id===item.id);if(!p)return "";return `<div class="card plant-card"><div class="plant-visual">${p.emoji}</div><div class="plant-body"><h3>${p.name}</h3><div class="latin">${p.latin}</div><p>Добавлено: ${new Date(item.date+"T00:00:00").toLocaleDateString("ru-RU")}</p><div class="chips"><span class="chip">Полив: ${p.water}</span><span class="chip">${p.difficulty}</span></div><button class="small-btn" onclick="showPlantCare('${p.id}')">Советы по уходу</button> <button class="small-btn danger" onclick="removePlant('${p.id}')">Убрать</button></div></div>`}).join("")}</div>`;
+}
+function renderLibrary(){
+ const q=(document.getElementById("plantSearch")?.value||"").toLowerCase();
+ document.getElementById("libraryGrid").innerHTML=plants.filter(p=>(p.name+" "+p.latin).toLowerCase().includes(q)).map(p=>`<div class="card plant-card"><div class="plant-visual">${p.emoji}</div><div class="plant-body"><h3>${p.name}</h3><div class="latin">${p.latin}</div><div class="chips"><span class="chip">${p.difficulty}</span><span class="chip">${p.size}</span><span class="chip">${p.pet?"Отмечено как нетоксичное":"Не подходит для доступа питомцев"}</span></div><p>${p.desc}</p><button class="btn secondary" onclick="showPlantCare('${p.id}')">Подробнее и уход</button><button class="small-btn" style="width:100%;margin-top:7px" onclick="addPlant('${p.id}')">+ В мой сад</button></div></div>`).join("");
+}
+function showPlantCare(id){
+ const p=plants.find(x=>x.id===id);if(!p)return;
+ const inGarden=garden.some(x=>x.id===id);
+ const content=document.getElementById("plantDetailContent");
+ content.innerHTML=`
+  <button class="btn ghost" onclick="goBackFromPlant()">← Назад</button>
+  <div class="detail-hero">
+   <div class="detail-plant-icon">${p.emoji}</div>
+   <h2>${p.name}</h2>
+   <div class="latin">${p.latin}</div>
+   <p class="detail-description">${p.desc}</p>
+   <div class="chips" style="justify-content:center">
+    <span class="chip">Сложность: ${p.difficulty}</span>
+    <span class="chip">Размер: ${p.size}</span>
+    <span class="chip">Полив: ${p.water}</span>
+   </div>
+  </div>
+  <div class="detail-section"><h3>☀️ Освещение</h3><p>${p.lightText}</p></div>
+  <div class="detail-section"><h3>💧 Полив</h3><p>${p.waterText}</p></div>
+  <div class="detail-section"><h3>🌱 Основные рекомендации</h3><p>${p.care}</p></div>
+  <div class="detail-section"><h3>✨ Важно знать</h3><p>${p.extra}</p></div>
+  <div class="detail-section"><h3>🐾 Домашние животные</h3><p>${p.pet?"В каталоге растение отмечено как подходящее для домов с питомцами. Всё равно проверь точный вид и не позволяй животным грызть растения.":"Растение не подходит для свободного доступа кошек и собак. Держи его вне досягаемости питомцев и проверь информацию о токсичности точного вида."}</p></div>
+  <div class="notice">Проверяй влажность грунта и состояние растения, а не ориентируйся только на календарь. Потребности могут меняться в зависимости от сезона, температуры, горшка и условий дома.</div>
+  <div class="detail-actions">
+   <button class="btn" onclick="addPlant('${p.id}')">${inGarden?"Уже в моём саду ✓":"+ Добавить в мой сад"}</button>
+   <button class="btn secondary" onclick="showPage('library')">В каталог</button>
+  </div>`;
+ showPage("plantDetail");
+}
+function goBackFromPlant(){
+ const previous=window.__listochekPreviousPage||"library";
+ showPage(previous);
+}
+// Remember the section from which a plant detail was opened.
+const originalShowPage=showPage;
+showPage=function(id){
+ if(id!=="plantDetail")window.__listochekPreviousPage=id;
+ originalShowPage(id);
+};
+
+renderQuestion();updateStats();
+</script>
+</body>
+</html>
